@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Stars Market</title>
+    <title>Market</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * { box-sizing: border-box; }
@@ -16,10 +16,44 @@
             min-height: 100vh;
         }
         .container { max-width: 400px; margin: 0 auto; }
-        h2 { text-align: center; color: #fff; margin-bottom: 5px; }
-        .subtitle { text-align: center; color: #aaa; font-size: 14px; margin-bottom: 25px; }
+        h2 { text-align: center; color: #fff; margin-bottom: 20px; }
         
-        .input-group { margin-bottom: 25px; position: relative; z-index: 10; }
+        /* Tab tugmalari */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #1e1e1e;
+            color: #aaa;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+        .tab-btn.active-roblox {
+            background-color: #00ff88;
+            color: black;
+            border-color: #00ff88;
+        }
+        .tab-btn.active-stars {
+            background-color: #0088cc;
+            color: white;
+            border-color: #0088cc;
+        }
+
+        /* Bo'limlar (yashirin turadi) */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* Input qismi */
+        .input-group { margin-bottom: 20px; }
         .input-group label { display: block; margin-bottom: 8px; color: #ccc; font-weight: bold; }
         .input-group input {
             width: 100%;
@@ -32,7 +66,8 @@
             outline: none;
         }
         .input-group input:focus { border-color: #00ff88; }
-        
+
+        /* Paketlar ro'yxati */
         .package-card {
             background: #1e1e1e;
             border-radius: 12px;
@@ -58,17 +93,20 @@
             min-width: 100px;
         }
         .btn-buy:active { background-color: #006699; }
-        
+        .btn-buy-roblox { background-color: #00ff88; color: black; }
+        .btn-buy-roblox:active { background-color: #00cc66; }
+
+        /* Karta ma'lumotlari */
         .card-info {
             background: #2a2a2a;
-            padding: 20px;
+            padding: 15px;
             border-radius: 12px;
             margin-top: 20px;
             text-align: center;
             border: 1px solid #ffcc00;
         }
         .card-number {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: bold;
             color: #ffcc00;
             margin: 10px 0;
@@ -79,23 +117,67 @@
 <body>
 
 <div class="container">
-    <h2>⭐ STARS MARKET</h2>
-    <p class="subtitle">Stars sotib olish uchun paketni tanlang</p>
+    <h2>🛒 MARKET</h2>
 
-    <!-- Mijozning Telegram ID yoki Username kiritish joyi -->
-    <div class="input-group">
-        <label>Telegram Username yoki ID (Stars qayerga tushsin?):</label>
-        <input type="text" id="user-telegram" placeholder="Masalan: @mijoz_username" autocomplete="off">
+    <!-- Tab tugmalari -->
+    <div class="tabs">
+        <button id="tab-roblox" class="tab-btn active-roblox" onclick="switchTab('roblox')">🎮 Roblox</button>
+        <button id="tab-stars" class="tab-btn" onclick="switchTab('stars')">⭐ Stars</button>
     </div>
 
-    <!-- Paketlar -->
-    <div id="packages">
+    <!-- ROBLOX BO'LIMI -->
+    <div id="section-roblox" class="section active">
+        <div class="input-group">
+            <label>Roblox Username yoki ID:</label>
+            <input type="text" id="roblox-username" placeholder="Masalan: RobloxPro123" autocomplete="off">
+        </div>
+
+        <div class="package-card">
+            <div>
+                <div class="package-title">100 Robux</div>
+                <div class="package-price">15 000 so'm</div>
+            </div>
+            <button class="btn-buy btn-buy-roblox" onclick="buyRoblox('100 Robux', '15000')">Sotib olish</button>
+        </div>
+
+        <div class="package-card">
+            <div>
+                <div class="package-title">200 Robux</div>
+                <div class="package-price">30 000 so'm</div>
+            </div>
+            <button class="btn-buy btn-buy-roblox" onclick="buyRoblox('200 Robux', '30000')">Sotib olish</button>
+        </div>
+
+        <div class="package-card">
+            <div>
+                <div class="package-title">400 Robux</div>
+                <div class="package-price">58 000 so'm</div>
+            </div>
+            <button class="btn-buy btn-buy-roblox" onclick="buyRoblox('400 Robux', '58000')">Sotib olish</button>
+        </div>
+        
+        <div class="package-card">
+            <div>
+                <div class="package-title">800 Robux</div>
+                <div class="package-price">115 000 so'm</div>
+            </div>
+            <button class="btn-buy btn-buy-roblox" onclick="buyRoblox('800 Robux', '115000')">Sotib olish</button>
+        </div>
+    </div>
+
+    <!-- STARS BO'LIMI -->
+    <div id="section-stars" class="section">
+        <div class="input-group">
+            <label>Telegram Username (Stars qayerga tushsin?):</label>
+            <input type="text" id="stars-username" placeholder="Masalan: @mening_username" autocomplete="off">
+        </div>
+
         <div class="package-card">
             <div>
                 <div class="package-title">50 Stars</div>
                 <div class="package-price">10 900 so'm</div>
             </div>
-            <button class="btn-buy" onclick="buy('50 Stars', '10900')">Sotib olish</button>
+            <button class="btn-buy" onclick="buyStars('50 Stars', '10900')">Sotib olish</button>
         </div>
 
         <div class="package-card">
@@ -103,7 +185,7 @@
                 <div class="package-title">100 Stars</div>
                 <div class="package-price">21 800 so'm</div>
             </div>
-            <button class="btn-buy" onclick="buy('100 Stars', '21800')">Sotib olish</button>
+            <button class="btn-buy" onclick="buyStars('100 Stars', '21800')">Sotib olish</button>
         </div>
 
         <div class="package-card">
@@ -111,7 +193,7 @@
                 <div class="package-title">250 Stars</div>
                 <div class="package-price">54 500 so'm</div>
             </div>
-            <button class="btn-buy" onclick="buy('250 Stars', '54500')">Sotib olish</button>
+            <button class="btn-buy" onclick="buyStars('250 Stars', '54500')">Sotib olish</button>
         </div>
 
         <div class="package-card">
@@ -119,7 +201,7 @@
                 <div class="package-title">500 Stars</div>
                 <div class="package-price">109 000 so'm</div>
             </div>
-            <button class="btn-buy" onclick="buy('500 Stars', '109000')">Sotib olish</button>
+            <button class="btn-buy" onclick="buyStars('500 Stars', '109000')">Sotib olish</button>
         </div>
     </div>
 
@@ -129,7 +211,7 @@
         <div class="card-number">6262 5701 0793 1422</div>
         <p>Qosimova T.</p>
         <p style="font-size: 13px; color: #aaa; margin-top: 10px;">
-            Pulni o'tkazib, pastdagi tugmani bosing va chekni yuboring.
+            Pulni o'tkazing, so'ng chekni botga yuboring.
         </p>
     </div>
 </div>
@@ -139,24 +221,69 @@
     Telegram.WebApp.enableClosingConfirmation();
     Telegram.WebApp.disableVerticalSwipes();
 
-    function buy(packageName, price) {
-        const inputElement = document.getElementById('user-telegram');
-        const tgUsername = inputElement.value.trim();
+    // Tab almashtirish funksiyasi
+    function switchTab(type) {
+        // Barcha tablarni o'chirish
+        document.getElementById('tab-roblox').className = 'tab-btn';
+        document.getElementById('tab-stars').className = 'tab-btn';
+        
+        document.getElementById('section-roblox').className = 'section';
+        document.getElementById('section-stars').className = 'section';
 
-        if (!tgUsername) {
-            inputElement.style.borderColor = '#ff4444';
-            inputElement.focus();
-            Telegram.WebApp.showAlert("Iltimos, Telegram Username yoki ID kiriting!");
+        // Tanlangan tabni yoqish
+        if (type === 'roblox') {
+            document.getElementById('tab-roblox').className = 'tab-btn active-roblox';
+            document.getElementById('section-roblox').className = 'section active';
+        } else {
+            document.getElementById('tab-stars').className = 'tab-btn active-stars';
+            document.getElementById('section-stars').className = 'section active';
+        }
+    }
+
+    // Roblox sotib olish
+    function buyRoblox(packageName, price) {
+        const input = document.getElementById('roblox-username');
+        const username = input.value.trim();
+
+        if (!username) {
+            input.style.borderColor = '#ff4444';
+            input.focus();
+            Telegram.WebApp.showAlert("Iltimos, Roblox username yoki ID kiriting!");
             return;
         }
 
-        inputElement.style.borderColor = '#00ff88';
+        input.style.borderColor = '#00ff88';
 
         const payload = {
-            payment_method: "card",
+            type: "roblox",
             package: packageName,
             price: price,
-            telegram_username: tgUsername
+            roblox_username: username
+        };
+
+        Telegram.WebApp.sendData(JSON.stringify(payload));
+        Telegram.WebApp.close();
+    }
+
+    // Stars sotib olish
+    function buyStars(packageName, price) {
+        const input = document.getElementById('stars-username');
+        const username = input.value.trim();
+
+        if (!username) {
+            input.style.borderColor = '#ff4444';
+            input.focus();
+            Telegram.WebApp.showAlert("Iltimos, Telegram Username kiriting!");
+            return;
+        }
+
+        input.style.borderColor = '#00ff88';
+
+        const payload = {
+            type: "stars",
+            package: packageName,
+            price: price,
+            telegram_username: username
         };
 
         Telegram.WebApp.sendData(JSON.stringify(payload));
