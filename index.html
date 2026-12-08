@@ -164,31 +164,27 @@
    function submitOrder() {
   try {
     const input = document.getElementById("username");
-    if (!input) {
-      alert("Xato: #username input topilmadi!");
-      return;
-    }
+    const username = input ? input.value.trim() : "";
 
-    const username = input.value.trim();
     if (username.length < 3) {
       alert("Iltimos, to'g'ri Roblox username kiriting!");
       return;
     }
 
-    const data = JSON.stringify({
+    const payload = JSON.stringify({
       action: "new_order",
-      pack: typeof chosenPack !== "undefined" ? chosenPack : "Noma'lum",
-      price: typeof chosenPrice !== "undefined" ? chosenPrice : "Noma'lum",
+      pack: typeof chosenPack !== "undefined" ? chosenPack : "",
+      price: typeof chosenPrice !== "undefined" ? chosenPrice : "",
       username: username
     });
 
     if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.sendData(data);
+      window.Telegram.WebApp.sendData(payload);
       window.Telegram.WebApp.close();
     } else {
-      alert("Telegram WebApp topilmadi. Ma'lumot: " + data);
+      alert("WebApp topilmadi: " + payload);
     }
-  } catch (e) {
-    alert("JS xato: " + e.message);
+  } catch (err) {
+    alert("Xatolik: " + (err && err.message ? err.message : err));
   }
 }
