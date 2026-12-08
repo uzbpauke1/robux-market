@@ -94,7 +94,7 @@
         <span class="pack-title">100 Robux</span>
         <span class="price">15 000 so'm</span>
       </div>
-      <button onclick="selectPack('100 Robux', '15 000 so\'m')">Sotib olish</button>
+      <button type="button" onclick="selectPack('100 Robux', '15 000 so\'m')">Sotib olish</button>
     </div>
 
     <div class="card">
@@ -102,7 +102,7 @@
         <span class="pack-title">200 Robux</span>
         <span class="price">30 000 so'm</span>
       </div>
-      <button onclick="selectPack('200 Robux', '30 000 so\'m')">Sotib olish</button>
+      <button type="button" onclick="selectPack('200 Robux', '30 000 so\'m')">Sotib olish</button>
     </div>
 
     <div class="card">
@@ -110,7 +110,7 @@
         <span class="pack-title">400 Robux</span>
         <span class="price">58 000 so'm</span>
       </div>
-      <button onclick="selectPack('400 Robux', '58 000 so\'m')">Sotib olish</button>
+      <button type="button" onclick="selectPack('400 Robux', '58 000 so\'m')">Sotib olish</button>
     </div>
   </div>
 
@@ -129,15 +129,17 @@
         <small>To'lov qilgach pastdagi tugmani bosing.</small>
       </div>
 
-      <button class="btn-success" onclick="submitOrder()">✅ Buyurtmani tasdiqlash</button>
-      <button class="btn-secondary" onclick="goBack()">⬅️ Ortga qaytish</button>
+      <button type="button" class="btn-success" onclick="submitOrder()">✅ Buyurtmani tasdiqlash</button>
+      <button type="button" class="btn-secondary" onclick="goBack()">⬅️ Ortga qaytish</button>
     </div>
   </div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
     let chosenPack = "";
     let chosenPrice = "";
@@ -161,30 +163,27 @@
       document.getElementById("subtitle").innerText = "Robux paketini tanlang";
     }
 
-   function submitOrder() {
-  try {
-    const input = document.getElementById("username");
-    const username = input ? input.value.trim() : "";
+    function submitOrder() {
+      const username = document.getElementById("username").value.trim();
+      if (username.length < 3) {
+        alert("Iltimos, to'g'ri Roblox username kiriting!");
+        return;
+      }
 
-    if (username.length < 3) {
-      alert("Iltimos, to'g'ri Roblox username kiriting!");
-      return;
+      const data = JSON.stringify({
+        action: "new_order",
+        pack: chosenPack,
+        price: chosenPrice,
+        username: username
+      });
+
+      if (tg) {
+        tg.sendData(data);
+        tg.close();
+      } else {
+        alert("Buyurtma ma'lumoti: " + data);
+      }
     }
-
-    const payload = JSON.stringify({
-      action: "new_order",
-      pack: typeof chosenPack !== "undefined" ? chosenPack : "",
-      price: typeof chosenPrice !== "undefined" ? chosenPrice : "",
-      username: username
-    });
-
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.sendData(payload);
-      window.Telegram.WebApp.close();
-    } else {
-      alert("WebApp topilmadi: " + payload);
-    }
-  } catch (err) {
-    alert("Xatolik: " + (err && err.message ? err.message : err));
-  }
-}
+  </script>
+</body>
+</html>
