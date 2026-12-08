@@ -13,7 +13,6 @@
             color: white;
             margin: 0;
             padding: 20px;
-            min-height: 100vh;
         }
         .container { max-width: 400px; margin: 0 auto; }
         h2 { text-align: center; color: #fff; margin-bottom: 20px; }
@@ -22,10 +21,10 @@
         .tab-btn {
             flex: 1; padding: 15px; border: none; border-radius: 10px;
             font-size: 16px; font-weight: bold; cursor: pointer;
-            background-color: #1e1e1e; color: #aaa; border: 1px solid #333; transition: all 0.3s;
+            background-color: #1e1e1e; color: #aaa; border: 1px solid #333;
         }
-        .tab-btn.active-roblox { background-color: #00ff88; color: black; border-color: #00ff88; }
-        .tab-btn.active-stars { background-color: #0088cc; color: white; border-color: #0088cc; }
+        .tab-btn.active-roblox { background-color: #00ff88; color: black; }
+        .tab-btn.active-stars { background-color: #0088cc; color: white; }
 
         .section { display: none; }
         .section.active { display: block; }
@@ -42,12 +41,11 @@
             background: #1e1e1e; border-radius: 12px; padding: 15px; margin-bottom: 15px;
             border: 1px solid #333; display: flex; justify-content: space-between; align-items: center;
         }
-        .package-title { font-size: 16px; font-weight: bold; margin-bottom: 5px; }
+        .package-title { font-size: 16px; font-weight: bold; }
         .package-price { color: #00ff88; font-size: 16px; font-weight: bold; }
-        
         .btn-buy {
             background-color: #0088cc; color: white; border: none; padding: 12px 20px;
-            border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; min-width: 100px;
+            border-radius: 8px; font-weight: bold; cursor: pointer;
         }
         .btn-buy-roblox { background-color: #00ff88; color: black; }
 
@@ -58,34 +56,16 @@
             color: #ff4444; margin-bottom: 15px; background: #2a1a1a;
             padding: 10px; border-radius: 8px; border: 1px solid #ff4444;
         }
-
         .card-info {
             background: #2a2a2a; padding: 20px; border-radius: 12px;
             text-align: center; border: 1px solid #ffcc00; margin-bottom: 20px;
         }
-        .card-number { font-size: 22px; font-weight: bold; color: #ffcc00; margin: 10px 0; letter-spacing: 2px; }
+        .card-number { font-size: 22px; font-weight: bold; color: #ffcc00; margin: 10px 0; }
         
-        /* Rasm yuklash dizayni */
-        .file-upload-wrapper {
-            position: relative;
-            overflow: hidden;
-            display: inline-block;
-            width: 100%;
-        }
-        .file-upload-wrapper input[type=file] {
-            font-size: 100px;
-            position: absolute;
-            left: 0;
-            top: 0;
-            opacity: 0;
-            cursor: pointer;
-        }
         .btn-upload {
             background-color: #0088cc; color: white; border: none; padding: 15px;
             border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer; width: 100%;
-            display: block; text-align: center;
         }
-        .btn-upload:active { background-color: #006699; }
     </style>
 </head>
 <body>
@@ -98,13 +78,11 @@
         <button id="tab-stars" class="tab-btn" onclick="switchTab('stars')">⭐ Stars</button>
     </div>
 
-    <!-- ROBLOX BO'LIMI -->
     <div id="section-roblox" class="section active">
         <div class="input-group">
             <label>Roblox Username yoki ID:</label>
             <input type="text" id="roblox-username" placeholder="Masalan: RobloxPro123" autocomplete="off">
         </div>
-
         <div class="package-card">
             <div>
                 <div class="package-title">100 Robux</div>
@@ -112,23 +90,20 @@
             </div>
             <button class="btn-buy btn-buy-roblox" onclick="selectPackage('roblox', '100 Robux', '15000')">Sotib olish</button>
         </div>
-
         <div class="package-card">
             <div>
-                <div class="package-title">200 Robux</div>
-                <div class="package-price">30 000 so'm</div>
+                <div class="package-title">400 Robux</div>
+                <div class="package-price">58 000 so'm</div>
             </div>
-            <button class="btn-buy btn-buy-roblox" onclick="selectPackage('roblox', '200 Robux', '30000')">Sotib olish</button>
+            <button class="btn-buy btn-buy-roblox" onclick="selectPackage('roblox', '400 Robux', '58000')">Sotib olish</button>
         </div>
     </div>
 
-    <!-- STARS BO'LIMI -->
     <div id="section-stars" class="section">
         <div class="input-group">
-            <label>Telegram Username (Stars qayerga tushsin?):</label>
-            <input type="text" id="stars-username" placeholder="Masalan: @mening_username" autocomplete="off">
+            <label>Telegram Username:</label>
+            <input type="text" id="stars-username" placeholder="@mening_username" autocomplete="off">
         </div>
-
         <div class="package-card">
             <div>
                 <div class="package-title">50 Stars</div>
@@ -136,7 +111,6 @@
             </div>
             <button class="btn-buy" onclick="selectPackage('stars', '50 Stars', '10900')">Sotib olish</button>
         </div>
-
         <div class="package-card">
             <div>
                 <div class="package-title">100 Stars</div>
@@ -146,35 +120,25 @@
         </div>
     </div>
 
-    <!-- TO'LOV QISMI -->
     <div id="payment-section">
         <div class="timer-box" id="timer-display">10:00</div>
-        
         <div class="card-info">
             <h3>💳 To'lov kartasi</h3>
             <div class="card-number">6262 5701 0793 1422</div>
             <p>Qosimova T.</p>
-            <p style="font-size: 13px; color: #aaa; margin-top: 10px;">
-                To'lovni amalga oshiring va pastdagi tugma orqali chekni yuklang.
-            </p>
         </div>
         
-        <!-- Rasm yuklash qismi -->
-        <div class="file-upload-wrapper">
-            <button class="btn-upload">📸 Chekni yuklash</button>
-            <input type="file" id="receipt-file" accept="image/*" onchange="uploadImage(this)">
-        </div>
+        <button class="btn-upload" onclick="goToBotForReceipt()">📸 Chekni botga yuborish</button>
     </div>
 </div>
 
 <script>
     Telegram.WebApp.expand();
-    Telegram.WebApp.enableClosingConfirmation();
     Telegram.WebApp.disableVerticalSwipes();
+    Telegram.WebApp.enableClosingConfirmation();
 
     let currentOrder = null;
     let timerInterval = null;
-    let timeLeft = 600;
 
     function switchTab(type) {
         document.getElementById('tab-roblox').className = 'tab-btn';
@@ -195,14 +159,11 @@
     function selectPackage(type, packageName, price) {
         let username = "";
         if (type === 'roblox') {
-            const input = document.getElementById('roblox-username');
-            username = input.value.trim();
-            if (!username) { Telegram.WebApp.showAlert("Username kiriting!"); return; }
+            username = document.getElementById('roblox-username').value.trim();
         } else {
-            const input = document.getElementById('stars-username');
-            username = input.value.trim();
-            if (!username) { Telegram.WebApp.showAlert("Username kiriting!"); return; }
+            username = document.getElementById('stars-username').value.trim();
         }
+        if (!username) { Telegram.WebApp.showAlert("Iltimos, username kiriting!"); return; }
 
         currentOrder = { type, package: packageName, price, username };
         
@@ -215,10 +176,8 @@
     }
 
     function startTimer() {
-        timeLeft = 600;
-        document.getElementById('timer-display').innerText = "10:00";
+        let timeLeft = 600;
         if (timerInterval) clearInterval(timerInterval);
-        
         timerInterval = setInterval(() => {
             timeLeft--;
             const minutes = Math.floor(timeLeft / 60);
@@ -227,41 +186,24 @@
                 `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
             if (timeLeft <= 0) {
                 clearInterval(timerInterval);
-                document.getElementById('timer-display').innerText = "00:00";
                 Telegram.WebApp.showAlert("To'lov vaqti tugadi!");
             }
         }, 1000);
     }
 
-    // Rasmni yuklash va Base64 ga o'tkazish funksiyasi
-    function uploadImage(input) {
-        if (input.files && input.files[0]) {
-            const file = input.files[0];
-            const reader = new FileReader();
-
-            reader.onload = function(e) {
-                const base64Data = e.target.result;
-                
-                // Botga yuboriladigan ma'lumot
-                const payload = {
-                    action: "receipt_uploaded",
-                    type: currentOrder.type,
-                    package: currentOrder.package,
-                    price: currentOrder.price,
-                    username: currentOrder.username,
-                    image: base64Data // Rasm Base64 formatda
-                };
-
-                // Telegram limiti (odatda 4MB atrofida), lekin Base64 biroz katta bo'ladi.
-                // Shuning uchun Telegram.WebApp.sendData orqali yuboramiz
-                Telegram.WebApp.sendData(JSON.stringify(payload));
-                
-                // Oynani yopamiz (yoki xabar beramiz)
-                Telegram.WebApp.showAlert("Chek muvaffaqiyatli yuborildi! Admin tekshiradi.");
-                Telegram.WebApp.close();
-            };
-            reader.readAsDataURL(file);
-        }
+    function goToBotForReceipt() {
+        if (!currentOrder) return;
+        
+        const payload = {
+            action: "ask_for_receipt",
+            type: currentOrder.type,
+            package: currentOrder.package,
+            price: currentOrder.price,
+            username: currentOrder.username
+        };
+        
+        Telegram.WebApp.sendData(JSON.stringify(payload));
+        Telegram.WebApp.close();
     }
 </script>
 
