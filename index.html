@@ -1,189 +1,222 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robux Market</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: #0b1120;
-      color: #f8fafc;
-    }
-    .header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .header h2 { margin: 0 0 6px; font-size: 22px; }
-    .header p { margin: 0; color: #94a3b8; font-size: 14px; }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .pack-title { font-size: 18px; font-weight: 700; }
-    .price { color: #22c55e; font-size: 16px; font-weight: 700; }
-    button {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      background: #0ea5e9;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:active { opacity: 0.9; }
-    .btn-secondary {
-      background: #334155;
-      margin-top: 8px;
-    }
-    .btn-success {
-      background: #16a34a;
-      margin-top: 12px;
-    }
-    .hidden { display: none; }
-    input {
-      width: 100%;
-      padding: 12px;
-      margin-top: 8px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
-      font-size: 15px;
-    }
-    .warn {
-      font-size: 12px;
-      color: #fbbf24;
-      margin-top: 6px;
-    }
-    .summary {
-      background: #0f172a;
-      padding: 12px;
-      border-radius: 10px;
-      margin: 12px 0;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Robux Market</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+            margin: 0;
+            padding: 15px;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        h2 {
+            text-align: center;
+            color: #fff;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #1e1e1e;
+            color: white;
+            box-sizing: border-box;
+        }
+        .package-card {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        .package-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .package-price {
+            color: #00ff88;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-stars {
+            background-color: #0088cc;
+            color: white;
+        }
+        .btn-robux {
+            background-color: #00ff88;
+            color: black;
+        }
+        .card-info {
+            display: none; /* Boshlang'ich holatda yashirin */
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .card-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffcc00;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+    </style>
 </head>
 <body>
 
-  <div class="header">
+<div class="container">
     <h2>🎮 ROBUX MARKET</h2>
-    <p id="subtitle">Robux paketini tanlang</p>
-  </div>
+    <p style="text-align:center; color:#aaa; margin-bottom: 20px;">Paketni tanlang va username kiriting</p>
 
-  <!-- 1-BOSQICH: PAKETLAR -->
-  <div id="step-packs">
-    <div class="card">
-      <div class="row">
-        <span class="pack-title">100 Robux</span>
-        <span class="price">15 000 so'm</span>
-      </div>
-      <button type="button" onclick="selectPack('100 Robux', '15 000 so\'m')">Sotib olish</button>
+    <!-- Username kiritish qismi -->
+    <div class="input-group">
+        <label>Roblox Username yoki ID:</label>
+        <input type="text" id="roblox-username" placeholder="Masalan: RobloxPro">
     </div>
 
-    <div class="card">
-      <div class="row">
-        <span class="pack-title">200 Robux</span>
-        <span class="price">30 000 so'm</span>
-      </div>
-      <button type="button" onclick="selectPack('200 Robux', '30 000 so\'m')">Sotib olish</button>
+    <!-- Paketlar ro'yxati -->
+    <div id="packages">
+        <!-- 100 Robux -->
+        <div class="package-card">
+            <div class="package-title">100 Robux</div>
+            <div class="package-price">15 000 so'm / 50 Stars</div>
+            <div class="btn-group">
+                <button class="btn-robux" onclick="buy('100 Robux', '15000', 'card')">Karta (So'm)</button>
+                <button class="btn-stars" onclick="buy('100 Robux', '50', 'stars')">Stars</button>
+            </div>
+        </div>
+
+        <!-- 200 Robux -->
+        <div class="package-card">
+            <div class="package-title">200 Robux</div>
+            <div class="package-price">30 000 so'm / 100 Stars</div>
+            <div class="btn-group">
+                <button class="btn-robux" onclick="buy('200 Robux', '30000', 'card')">Karta (So'm)</button>
+                <button class="btn-stars" onclick="buy('200 Robux', '100', 'stars')">Stars</button>
+            </div>
+        </div>
+
+        <!-- 400 Robux -->
+        <div class="package-card">
+            <div class="package-title">400 Robux</div>
+            <div class="package-price">58 000 so'm / 200 Stars</div>
+            <div class="btn-group">
+                <button class="btn-robux" onclick="buy('400 Robux', '58000', 'card')">Karta (So'm)</button>
+                <button class="btn-stars" onclick="buy('400 Robux', '200', 'stars')">Stars</button>
+            </div>
+        </div>
+        
+        <!-- 800 Robux -->
+        <div class="package-card">
+            <div class="package-title">800 Robux</div>
+            <div class="package-price">115 000 so'm / 400 Stars</div>
+            <div class="btn-group">
+                <button class="btn-robux" onclick="buy('800 Robux', '115000', 'card')">Karta (So'm)</button>
+                <button class="btn-stars" onclick="buy('800 Robux', '400', 'stars')">Stars</button>
+            </div>
+        </div>
     </div>
 
-    <div class="card">
-      <div class="row">
-        <span class="pack-title">400 Robux</span>
-        <span class="price">58 000 so'm</span>
-      </div>
-      <button type="button" onclick="selectPack('400 Robux', '58 000 so\'m')">Sotib olish</button>
+    <!-- Karta ma'lumotlari (faqat karta tanlanganda ko'rinadi) -->
+    <div class="card-info" id="card-info">
+        <h3>💳 To'lov uchun karta</h3>
+        <div class="card-number">6262 5701 0793 1422</div>
+        <p>Qosimova T.</p>
+        <p style="font-size: 14px; color: #aaa; margin-top: 15px;">
+            To'lovni amalga oshirib, pastdagi <b>"Botga yuborish"</b> tugmasini bosing va chekni botga yuboring.
+        </p>
+        <button style="background-color: #0088cc; color: white; margin-top: 10px; width: 100%;" onclick="sendToBot()">
+            Botga o'tish va chek yuborish
+        </button>
     </div>
-  </div>
+</div>
 
-  <!-- 2-BOSQICH: USERNAME VA TO'LOV -->
-  <div id="step-order" class="hidden">
-    <div class="card">
-      <div class="summary" id="order-summary"></div>
+<script>
+    // Telegram WebApp ni ishga tushirish
+    Telegram.WebApp.expand();
+    
+    let selectedPackage = "";
+    let selectedPrice = "";
+    let selectedMethod = "";
 
-      <label for="username"><strong>Roblox username:</strong></label>
-      <input type="text" id="username" placeholder="Masalan: Player123" />
-      <div class="warn">⚠️ Faqat username yozing, parol kerak emas.</div>
+    // Tugma bosilganda ishlaydigan funksiya
+    function buy(packageName, price, method) {
+        const username = document.getElementById('roblox-username').value.trim();
 
-      <div class="summary">
-        💳 <strong>To'lov kartasi:</strong><br/>
-        <code>6262570107931422</code> (Qosimova Tugal)<br/>
-        <small>To'lov qilgach pastdagi tugmani bosing.</small>
-      </div>
+        // Username kiritilganligini tekshirish
+        if (!username) {
+            alert("Iltimos, Roblox username yoki ID kiriting!");
+            return;
+        }
 
-      <button type="button" class="btn-success" onclick="submitOrder()">✅ Buyurtmani tasdiqlash</button>
-      <button type="button" class="btn-secondary" onclick="goBack()">⬅️ Ortga qaytish</button>
-    </div>
-  </div>
+        selectedPackage = packageName;
+        selectedPrice = price;
+        selectedMethod = method;
 
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
+        if (method === 'card') {
+            // Agar karta tanlansa, karta raqamini ko'rsatamiz va kutamiz
+            document.getElementById('packages').style.display = 'none';
+            document.getElementById('card-info').style.display = 'block';
+            document.querySelector('.input-group').style.display = 'none';
+        } else {
+            // Agar Stars tanlansa, darhol botga yuboramiz
+            sendToBot();
+        }
     }
 
-    let chosenPack = "";
-    let chosenPrice = "";
+    // Botga ma'lumot yuborish
+    function sendToBot() {
+        const username = document.getElementById('roblox-username').value.trim();
+        
+        if (!username) {
+            alert("Xatolik: Username topilmadi.");
+            return;
+        }
 
-    function selectPack(pack, price) {
-      chosenPack = pack;
-      chosenPrice = price;
+        const payload = {
+            payment_method: selectedMethod,
+            package: selectedPackage,
+            price: selectedPrice,
+            roblox_username: username
+        };
 
-      document.getElementById("step-packs").classList.add("hidden");
-      document.getElementById("step-order").classList.remove("hidden");
-      document.getElementById("subtitle").innerText = "Buyurtmani rasmiylashtirish";
-
-      document.getElementById("order-summary").innerHTML =
-        "📦 <strong>Tanlangan paket:</strong> " + pack + "<br/>" +
-        "💰 <strong>To'lov summasi:</strong> " + price;
+        // Botga yuborish
+        Telegram.WebApp.sendData(JSON.stringify(payload));
+        Telegram.WebApp.close();
     }
+</script>
 
-    function goBack() {
-      document.getElementById("step-order").classList.add("hidden");
-      document.getElementById("step-packs").classList.remove("hidden");
-      document.getElementById("subtitle").innerText = "Robux paketini tanlang";
-    }
-
-    function submitOrder() {
-      const username = document.getElementById("username").value.trim();
-      if (username.length < 3) {
-        alert("Iltimos, to'g'ri Roblox username kiriting!");
-        return;
-      }
-
-      const data = JSON.stringify({
-        action: "new_order",
-        pack: chosenPack,
-        price: chosenPrice,
-        username: username
-      });
-
-      if (tg) {
-        tg.sendData(data);
-        tg.close();
-      } else {
-        alert("Buyurtma ma'lumoti: " + data);
-      }
-    }
-  </script>
 </body>
 </html>
