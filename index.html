@@ -19,36 +19,16 @@
         h2 { text-align: center; color: #fff; margin-bottom: 20px; }
         
         /* Tab tugmalari */
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
         .tab-btn {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            background-color: #1e1e1e;
-            color: #aaa;
-            border: 1px solid #333;
-            transition: all 0.3s;
+            flex: 1; padding: 15px; border: none; border-radius: 10px;
+            font-size: 16px; font-weight: bold; cursor: pointer;
+            background-color: #1e1e1e; color: #aaa; border: 1px solid #333; transition: all 0.3s;
         }
-        .tab-btn.active-roblox {
-            background-color: #00ff88;
-            color: black;
-            border-color: #00ff88;
-        }
-        .tab-btn.active-stars {
-            background-color: #0088cc;
-            color: white;
-            border-color: #0088cc;
-        }
+        .tab-btn.active-roblox { background-color: #00ff88; color: black; border-color: #00ff88; }
+        .tab-btn.active-stars { background-color: #0088cc; color: white; border-color: #0088cc; }
 
-        /* Bo'limlar (yashirin turadi) */
+        /* Bo'limlar */
         .section { display: none; }
         .section.active { display: block; }
 
@@ -56,61 +36,43 @@
         .input-group { margin-bottom: 20px; }
         .input-group label { display: block; margin-bottom: 8px; color: #ccc; font-weight: bold; }
         .input-group input {
-            width: 100%;
-            padding: 14px;
-            border-radius: 10px;
-            border: 2px solid #333;
-            background: #1e1e1e;
-            color: white;
-            font-size: 16px;
-            outline: none;
+            width: 100%; padding: 14px; border-radius: 10px; border: 2px solid #333;
+            background: #1e1e1e; color: white; font-size: 16px; outline: none;
         }
         .input-group input:focus { border-color: #00ff88; }
 
-        /* Paketlar ro'yxati */
+        /* Paketlar */
         .package-card {
-            background: #1e1e1e;
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 15px;
-            border: 1px solid #333;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            background: #1e1e1e; border-radius: 12px; padding: 15px; margin-bottom: 15px;
+            border: 1px solid #333; display: flex; justify-content: space-between; align-items: center;
         }
         .package-title { font-size: 16px; font-weight: bold; margin-bottom: 5px; }
         .package-price { color: #00ff88; font-size: 16px; font-weight: bold; }
         
         .btn-buy {
-            background-color: #0088cc;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 15px;
-            cursor: pointer;
-            min-width: 100px;
+            background-color: #0088cc; color: white; border: none; padding: 12px 20px;
+            border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; min-width: 100px;
         }
-        .btn-buy:active { background-color: #006699; }
         .btn-buy-roblox { background-color: #00ff88; color: black; }
-        .btn-buy-roblox:active { background-color: #00cc66; }
 
-        /* Karta ma'lumotlari */
-        .card-info {
-            background: #2a2a2a;
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 20px;
-            text-align: center;
-            border: 1px solid #ffcc00;
+        /* To'lov va Chek qismi (Boshlang'ich holatda yashirin) */
+        #payment-section { display: none; margin-top: 20px; }
+        
+        .timer-box {
+            text-align: center; font-size: 24px; font-weight: bold;
+            color: #ff4444; margin-bottom: 15px; background: #2a1a1a;
+            padding: 10px; border-radius: 8px; border: 1px solid #ff4444;
         }
-        .card-number {
-            font-size: 20px;
-            font-weight: bold;
-            color: #ffcc00;
-            margin: 10px 0;
-            letter-spacing: 2px;
+
+        .card-info {
+            background: #2a2a2a; padding: 20px; border-radius: 12px;
+            text-align: center; border: 1px solid #ffcc00; margin-bottom: 20px;
+        }
+        .card-number { font-size: 22px; font-weight: bold; color: #ffcc00; margin: 10px 0; letter-spacing: 2px; }
+        
+        .btn-upload {
+            background-color: #0088cc; color: white; border: none; padding: 15px;
+            border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer; width: 100%;
         }
     </style>
 </head>
@@ -137,7 +99,7 @@
                 <div class="package-title">100 Robux</div>
                 <div class="package-price">15 000 so'm</div>
             </div>
-            <button class="btn-buy btn-buy-roblox" onclick="buyRoblox('100 Robux', '15000')">Sotib olish</button>
+            <button class="btn-buy btn-buy-roblox" onclick="selectPackage('roblox', '100 Robux', '15000')">Sotib olish</button>
         </div>
 
         <div class="package-card">
@@ -145,7 +107,7 @@
                 <div class="package-title">200 Robux</div>
                 <div class="package-price">30 000 so'm</div>
             </div>
-            <button class="btn-buy btn-buy-roblox" onclick="buyRoblox('200 Robux', '30000')">Sotib olish</button>
+            <button class="btn-buy btn-buy-roblox" onclick="selectPackage('roblox', '200 Robux', '30000')">Sotib olish</button>
         </div>
 
         <div class="package-card">
@@ -153,7 +115,7 @@
                 <div class="package-title">400 Robux</div>
                 <div class="package-price">58 000 so'm</div>
             </div>
-            <button class="btn-buy btn-buy-roblox" onclick="buyRoblox('400 Robux', '58000')">Sotib olish</button>
+            <button class="btn-buy btn-buy-roblox" onclick="selectPackage('roblox', '400 Robux', '58000')">Sotib olish</button>
         </div>
         
         <div class="package-card">
@@ -161,7 +123,7 @@
                 <div class="package-title">800 Robux</div>
                 <div class="package-price">115 000 so'm</div>
             </div>
-            <button class="btn-buy btn-buy-roblox" onclick="buyRoblox('800 Robux', '115000')">Sotib olish</button>
+            <button class="btn-buy btn-buy-roblox" onclick="selectPackage('roblox', '800 Robux', '115000')">Sotib olish</button>
         </div>
     </div>
 
@@ -177,7 +139,7 @@
                 <div class="package-title">50 Stars</div>
                 <div class="package-price">10 900 so'm</div>
             </div>
-            <button class="btn-buy" onclick="buyStars('50 Stars', '10900')">Sotib olish</button>
+            <button class="btn-buy" onclick="selectPackage('stars', '50 Stars', '10900')">Sotib olish</button>
         </div>
 
         <div class="package-card">
@@ -185,7 +147,7 @@
                 <div class="package-title">100 Stars</div>
                 <div class="package-price">21 800 so'm</div>
             </div>
-            <button class="btn-buy" onclick="buyStars('100 Stars', '21800')">Sotib olish</button>
+            <button class="btn-buy" onclick="selectPackage('stars', '100 Stars', '21800')">Sotib olish</button>
         </div>
 
         <div class="package-card">
@@ -193,7 +155,7 @@
                 <div class="package-title">250 Stars</div>
                 <div class="package-price">54 500 so'm</div>
             </div>
-            <button class="btn-buy" onclick="buyStars('250 Stars', '54500')">Sotib olish</button>
+            <button class="btn-buy" onclick="selectPackage('stars', '250 Stars', '54500')">Sotib olish</button>
         </div>
 
         <div class="package-card">
@@ -201,18 +163,24 @@
                 <div class="package-title">500 Stars</div>
                 <div class="package-price">109 000 so'm</div>
             </div>
-            <button class="btn-buy" onclick="buyStars('500 Stars', '109000')">Sotib olish</button>
+            <button class="btn-buy" onclick="selectPackage('stars', '500 Stars', '109000')">Sotib olish</button>
         </div>
     </div>
 
-    <!-- Karta ma'lumotlari -->
-    <div class="card-info">
-        <h3>💳 To'lov kartasi</h3>
-        <div class="card-number">6262 5701 0793 1422</div>
-        <p>Qosimova T.</p>
-        <p style="font-size: 13px; color: #aaa; margin-top: 10px;">
-            Pulni o'tkazing, so'ng chekni botga yuboring.
-        </p>
+    <!-- TO'LOV QISMI (Paket tanlanganda chiqadi) -->
+    <div id="payment-section">
+        <div class="timer-box" id="timer-display">10:00</div>
+        
+        <div class="card-info">
+            <h3>💳 To'lov kartasi</h3>
+            <div class="card-number">6262 5701 0793 1422</div>
+            <p>Qosimova T.</p>
+            <p style="font-size: 13px; color: #aaa; margin-top: 10px;">
+                To'lovni amalga oshiring va pastdagi tugma orqali chekni yuboring.
+            </p>
+        </div>
+        
+        <button class="btn-upload" onclick="uploadReceipt()">📸 Chekni yuklash (Botga o'tish)</button>
     </div>
 </div>
 
@@ -221,16 +189,18 @@
     Telegram.WebApp.enableClosingConfirmation();
     Telegram.WebApp.disableVerticalSwipes();
 
-    // Tab almashtirish funksiyasi
+    let currentOrder = null;
+    let timerInterval = null;
+    let timeLeft = 600; // 10 daqiqa (600 soniya)
+
+    // Tab almashtirish
     function switchTab(type) {
-        // Barcha tablarni o'chirish
         document.getElementById('tab-roblox').className = 'tab-btn';
         document.getElementById('tab-stars').className = 'tab-btn';
-        
         document.getElementById('section-roblox').className = 'section';
         document.getElementById('section-stars').className = 'section';
+        document.getElementById('payment-section').style.display = 'none';
 
-        // Tanlangan tabni yoqish
         if (type === 'roblox') {
             document.getElementById('tab-roblox').className = 'tab-btn active-roblox';
             document.getElementById('section-roblox').className = 'section active';
@@ -240,52 +210,92 @@
         }
     }
 
-    // Roblox sotib olish
-    function buyRoblox(packageName, price) {
-        const input = document.getElementById('roblox-username');
-        const username = input.value.trim();
+    // Paket tanlash va to'lov qismini ko'rsatish
+    function selectPackage(type, packageName, price) {
+        let username = "";
 
-        if (!username) {
-            input.style.borderColor = '#ff4444';
-            input.focus();
-            Telegram.WebApp.showAlert("Iltimos, Roblox username yoki ID kiriting!");
-            return;
+        if (type === 'roblox') {
+            const input = document.getElementById('roblox-username');
+            username = input.value.trim();
+            if (!username) {
+                input.style.borderColor = '#ff4444';
+                input.focus();
+                Telegram.WebApp.showAlert("Iltimos, Roblox username yoki ID kiriting!");
+                return;
+            }
+            input.style.borderColor = '#00ff88';
+        } else {
+            const input = document.getElementById('stars-username');
+            username = input.value.trim();
+            if (!username) {
+                input.style.borderColor = '#ff4444';
+                input.focus();
+                Telegram.WebApp.showAlert("Iltimos, Telegram Username kiriting!");
+                return;
+            }
+            input.style.borderColor = '#00ff88';
         }
 
-        input.style.borderColor = '#00ff88';
+        // Oynani yopmasdan, to'lov qismini ko'rsatamiz
+        currentOrder = { type, package: packageName, price, username };
+        
+        // Paketlarni yashirish va to'lov qismini ko'rsatish
+        document.getElementById('section-roblox').style.display = 'none';
+        document.getElementById('section-stars').style.display = 'none';
+        document.querySelector('.tabs').style.display = 'none';
+        document.getElementById('payment-section').style.display = 'block';
 
+        // Botga faqat paket va username ma'lumotini yuboramiz (oyna yopilmaydi)
         const payload = {
-            type: "roblox",
+            action: "create_order",
+            type: type,
             package: packageName,
             price: price,
-            roblox_username: username
+            username: username
         };
-
         Telegram.WebApp.sendData(JSON.stringify(payload));
-        Telegram.WebApp.close();
+
+        // 10 daqiqalik taymerni boshlash
+        startTimer();
     }
 
-    // Stars sotib olish
-    function buyStars(packageName, price) {
-        const input = document.getElementById('stars-username');
-        const username = input.value.trim();
+    // 10 daqiqalik teskari sanoq
+    function startTimer() {
+        timeLeft = 600;
+        document.getElementById('timer-display').innerText = "10:00";
+        
+        if (timerInterval) clearInterval(timerInterval);
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            
+            document.getElementById('timer-display').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
 
-        if (!username) {
-            input.style.borderColor = '#ff4444';
-            input.focus();
-            Telegram.WebApp.showAlert("Iltimos, Telegram Username kiriting!");
-            return;
-        }
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById('timer-display').innerText = "00:00";
+                document.getElementById('timer-display').style.color = "#ff4444";
+                Telegram.WebApp.showAlert("To'lov vaqti tugadi! Iltimos, qaytadan urinib ko'ring.");
+            }
+        }, 1000);
+    }
 
-        input.style.borderColor = '#00ff88';
-
+    // Chek yuklash (botga o'tish)
+    function uploadReceipt() {
+        if (!currentOrder) return;
+        
+        // Mini App'ni yopamiz va botga xabar yuboramiz
         const payload = {
-            type: "stars",
-            package: packageName,
-            price: price,
-            telegram_username: username
+            action: "ask_for_receipt",
+            type: currentOrder.type,
+            package: currentOrder.package,
+            price: currentOrder.price,
+            username: currentOrder.username
         };
-
+        
         Telegram.WebApp.sendData(JSON.stringify(payload));
         Telegram.WebApp.close();
     }
