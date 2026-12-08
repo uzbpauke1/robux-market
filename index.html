@@ -66,12 +66,14 @@
     Telegram.WebApp.expand();
     let currentOrder = null;
     let timerInterval = null;
+
     function switchTab(type) {
         document.getElementById('tab-roblox').className = 'tab-btn';
         document.getElementById('tab-stars').className = 'tab-btn';
         document.getElementById('section-roblox').className = 'section';
         document.getElementById('section-stars').className = 'section';
         document.getElementById('payment-section').style.display = 'none';
+        
         if (type === 'roblox') {
             document.getElementById('tab-roblox').className = 'tab-btn active-roblox';
             document.getElementById('section-roblox').className = 'section active';
@@ -80,16 +82,19 @@
             document.getElementById('section-stars').className = 'section active';
         }
     }
+
     function selectPackage(type, packageName, price) {
         let username = (type === 'Roblox') ? document.getElementById('roblox-username').value.trim() : document.getElementById('stars-username').value.trim();
         if (!username) { Telegram.WebApp.showAlert("Username kiriting!"); return; }
         currentOrder = { type, package: packageName, price, username };
+        
         document.getElementById('section-roblox').style.display = 'none';
         document.getElementById('section-stars').style.display = 'none';
         document.querySelector('.tabs').style.display = 'none';
         document.getElementById('payment-section').style.display = 'block';
         startTimer();
     }
+
     function startTimer() {
         let timeLeft = 600;
         if (timerInterval) clearInterval(timerInterval);
@@ -101,10 +106,13 @@
             if (timeLeft <= 0) { clearInterval(timerInterval); Telegram.WebApp.showAlert("Vaqt tugadi!"); }
         }, 1000);
     }
+
     function goToBotForReceipt() {
         if (!currentOrder) return;
-        // Faqatgina ma'lumot yuboramiz, oyna yopiladi
-        Telegram.WebApp.sendData(JSON.stringify({ action: "ask_for_receipt", ...currentOrder }));
+        
+        // Botga ma'lumot yuborish va oynani yopish
+        const payload = { action: "ask_for_receipt", ...currentOrder };
+        Telegram.WebApp.sendData(JSON.stringify(payload));
         Telegram.WebApp.close();
     }
 </script>
