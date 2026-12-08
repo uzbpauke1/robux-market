@@ -42,14 +42,14 @@
         <div class="input-group"><label>Roblox Username:</label><input type="text" id="roblox-username" placeholder="RobloxPro123"></div>
         <div class="package-card">
             <div><div class="package-title">100 Robux</div><div class="package-price">15 000 so'm</div></div>
-            <button class="btn-buy btn-buy-roblox" onclick="selectPackage('roblox', '100 Robux', '15000')">Sotib olish</button>
+            <button class="btn-buy btn-buy-roblox" onclick="selectPackage('Roblox', '100 Robux', '15000')">Sotib olish</button>
         </div>
     </div>
     <div id="section-stars" class="section">
         <div class="input-group"><label>Telegram Username:</label><input type="text" id="stars-username" placeholder="@mening_username"></div>
         <div class="package-card">
             <div><div class="package-title">50 Stars</div><div class="package-price">10 900 so'm</div></div>
-            <button class="btn-buy" onclick="selectPackage('stars', '50 Stars', '10900')">Sotib olish</button>
+            <button class="btn-buy" onclick="selectPackage('Stars', '50 Stars', '10900')">Sotib olish</button>
         </div>
     </div>
     <div id="payment-section">
@@ -81,7 +81,7 @@
         }
     }
     function selectPackage(type, packageName, price) {
-        let username = (type === 'roblox') ? document.getElementById('roblox-username').value.trim() : document.getElementById('stars-username').value.trim();
+        let username = (type === 'Roblox') ? document.getElementById('roblox-username').value.trim() : document.getElementById('stars-username').value.trim();
         if (!username) { Telegram.WebApp.showAlert("Username kiriting!"); return; }
         currentOrder = { type, package: packageName, price, username };
         document.getElementById('section-roblox').style.display = 'none';
@@ -103,6 +103,7 @@
     }
     function goToBotForReceipt() {
         if (!currentOrder) return;
+        // Faqatgina ma'lumot yuboramiz, oyna yopiladi
         Telegram.WebApp.sendData(JSON.stringify({ action: "ask_for_receipt", ...currentOrder }));
         Telegram.WebApp.close();
     }
